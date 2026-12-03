@@ -1,0 +1,16 @@
+{
+  "note": "교대온 4대보험 요율(근로자 부담분 계산용 전체 요율)·국민연금 기준소득월액 상한·하한·근로소득 간이세액표. from은 적용 시작 달",
+  "ins": [
+    {"from": "2024-01", "pension": 4.5, "healthTotal": 7.09, "ltcIncome": 0.9182, "employ": 0.9},
+    {"from": "2025-01", "pension": 4.5, "healthTotal": 7.09, "ltcIncome": 0.9182, "employ": 0.9},
+    {"from": "2026-01", "pension": 4.75, "healthTotal": 7.19, "ltcIncome": 0.9448, "employ": 0.9},
+    {"from": "2027-01", "pension": 5.0, "healthTotal": 7.19, "ltcIncome": 0.9994, "employ": 0.9}
+  ],
+  "pensionLimits": [
+    {"from": "2023-07", "lo": 370000, "hi": 5900000},
+    {"from": "2024-07", "lo": 390000, "hi": 6170000},
+    {"from": "2025-07", "lo": 400000, "hi": 6370000},
+    {"from": "2026-07", "lo": 410000, "hi": 6590000}
+  ],
+  "taxTable": {"version": "2026. 3. 시행", "url": "taxtable_2026.csv"}
+}
