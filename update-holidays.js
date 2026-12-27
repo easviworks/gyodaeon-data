@@ -2,8 +2,8 @@
 //
 // 사용법:  DATA_GO_KR_KEY="인증키(Decoding)" node update-holidays.js [시작연도] [끝연도]
 //   연도를 안 주면 올해와 내년. 이미 있는 holidays.json 에 그 연도만 덮어씀 (다른 연도는 그대로).
-//   GitHub Actions(.github/workflows/holidays.yml)가 매일 자동으로 실행함. GitHub 서버에 따라 공공데이터포털에 연결이 안 될 때가 있어
-//   (같은 서버에서 다시 시도해도 안 됨) 그날은 경고만 남기고 다음 날 새 서버에서 다시 받음.
+//   GitHub Actions(.github/workflows/holidays.yml)가 하루 네 번 자동으로 실행함. GitHub 서버에 따라 공공데이터포털에 연결이 안 될 때가 있어
+//   (같은 서버에서 다시 시도해도 안 됨) 경고만 남기고 다음 차례에 새 서버에서 다시 받음.
 //   holidays-checked.txt = 마지막으로 제대로 받은 날. STALE_DAYS 넘게 못 받으면 실패로 끝내 메일이 오게 함.
 //
 // 결과 형식은 앱(Holidays.kt)이 읽는 모양과 같음:  { "2026": { "2026-01-01": ["1월1일"], ... }, ... }
@@ -92,8 +92,8 @@ async function main() {
 
 if (require.main === module) main().catch((e) => {
   const days = daysSinceChecked();
-  // 연결 문제이고 받은 지 오래되지 않았으면 경고만 (다음 날 다시 받음)
-  if (e.net && days !== null && days <= STALE_DAYS) { console.log(`::warning::오늘은 연결이 안 돼 건너뜀 (${days}일 전에 받음): ${e.message}`); return; }
+  // 연결 문제이고 받은 지 오래되지 않았으면 경고만 (다음 차례에 다시 받음)
+  if (e.net && days !== null && days <= STALE_DAYS) { console.log(`::warning::이번에는 연결이 안 돼 건너뜀 (${days}일 전에 받음): ${e.message}`); return; }
   console.error("실패:", e.message);
   process.exit(1);
 });

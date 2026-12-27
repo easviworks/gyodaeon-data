@@ -1,13 +1,13 @@
-# 매일, 공공데이터포털 특일정보로 holidays.json 을 새로 만들어 이 저장소에 올림
+# 하루 네 번, 공공데이터포털 특일정보로 holidays.json 을 새로 만들어 이 저장소에 올림
 # 필요: 저장소 Settings → Secrets and variables → Actions → New repository secret
 #       이름 DATA_GO_KR_KEY, 값 = 공공데이터포털 인증키(Decoding)
 # 급할 때(임시공휴일 발표 등): Actions 탭 → "공휴일 자료 갱신" → Run workflow
-# GitHub 서버에 따라 연결이 안 되는 날이 있음 → 경고만 남기고 다음 날 다시. 21일 넘게 못 받거나 인증키 오류면 실패(메일)
+# GitHub 서버에 따라 연결이 안 될 때가 많음(12/27 시험: 5번 중 1번 됨) → 경고만 남기고 다음 차례에 새 서버에서 다시. 21일 넘게 못 받거나 인증키 오류면 실패(메일)
 name: 공휴일 자료 갱신
 
 on:
   schedule:
-    - cron: "17 0 * * *"   # 매일 오전 9시 17분(한국 시간)
+    - cron: "17 0,6,12,18 * * *"   # 매일 오전·오후 3시 17분, 9시 17분(한국 시간)
   workflow_dispatch:
 
 permissions:
