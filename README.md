@@ -5,10 +5,11 @@
 
 | 파일 | 내용 | 앱 설정 (`app/src/main/java/kr/shiftcal/app/`) |
 |---|---|---|
-| `holidays.json` | 공휴일 (매달 자동 갱신) | `Holidays.kt`의 `OWN_URL` |
+| `holidays.json` | 공휴일 (매일 자동 확인) | `Holidays.kt`의 `OWN_URL` |
 | `catalog.json` | 회사별 근무표 모음 | `Catalog.kt`의 `URL_SRC` |
 | `update-holidays.js` | 공휴일 받는 스크립트 | |
-| `.github/workflows/holidays.yml` | 매달 1일 자동 실행 설정 | |
+| `.github/workflows/holidays.yml` | 매일 자동 실행 설정 | |
+| `holidays-checked.txt` | 공휴일을 마지막으로 제대로 받은 날 (자동으로 적힘, 일주일에 한 번쯤) | |
 | `add.js`, `GOOGLE_FORM.md` | 근무표 제보 넣는 도구와 설문지 안내 | |
 
 ## 1. 저장소 만들기 (처음 한 번)
@@ -27,8 +28,9 @@
 3. GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret**
    - Name: `DATA_GO_KR_KEY` / Secret: 복사한 인증키
 4. **Actions** 탭 → "공휴일 자료 갱신" → **Run workflow** 로 한 번 실행해 보기 → 초록 체크면 성공
-   - 이후 매달 1일 자동 실행. 임시공휴일이 갑자기 지정되면 같은 버튼으로 바로 갱신
-   - 실패하면(인증키 오류 등) GitHub가 메일로 알려 주고, `holidays.json`은 그대로 유지됨
+   - 이후 매일 자동 실행. 임시공휴일이 갑자기 지정되면 같은 버튼으로 바로 갱신
+   - GitHub 서버에 따라 공공데이터포털에 연결이 안 되는 날이 있음 → 그날은 경고만 남고 다음 날 다시 받음
+   - 인증키 오류이거나 3주 넘게 못 받으면 GitHub가 메일로 알려 주고, `holidays.json`은 그대로 유지됨
 
 인증키는 GitHub 비밀 설정에만 있고 앱에는 들어가지 않습니다. 앱은 `holidays.json` 파일만 받습니다.
 
