@@ -25,17 +25,25 @@ function parseItems(json) {
   });
 }
 
-async function fetchMonth(key, year, month) {
+// 다시 시도하기 전 기다리는 시간(초). 연결이 안 되거나 서버 오류(5xx)면 몇 분에 걸쳐 여러 번, 그 밖(인증키 오류 등)은 두 번만 더
+const WAIT_NET = [5, 15, 30, 60, 120, 120], WAIT_ETC = [2, 4];
+
+async function fetchMonth(key, year, month, sleep = (sec) => new Promise((r) => setTimeout(r, sec * 1000))) {
   const url = `${API}?ServiceKey=${encodeURIComponent(key)}&solYear=${year}&solMonth=${String(month).padStart(2, "0")}&numOfRows=50&_type=json`;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let tried = 0; ; tried++) {
+    let net = true; // 응답을 제대로 받기 전에 난 오류 = 연결 문제
     try {
-      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(30000) });
       const text = await res.text();
+      net = res.status >= 500;
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
       return parseItems(JSON.parse(text));
     } catch (e) {
-      if (attempt === 3) throw e;
-      await new Promise((r) => setTimeout(r, 2000 * attempt));
+      const why = e.message + (e.cause?.code ? ` (${e.cause.code})` : "");
+      const wait = (net ? WAIT_NET : WAIT_ETC)[tried];
+      if (wait === undefined) throw new Error(`${year}년 ${month}월, ${tried + 1}번 시도: ${why}`);
+      console.log(`${year}년 ${month}월 받기 실패, ${wait}초 뒤 다시: ${why}`);
+      await sleep(wait);
     }
   }
 }
@@ -65,4 +73,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error("실패:", e.message); process.exit(1); });
-module.exports = { parseItems };
+module.exports = { parseItems, fetchMonth };
