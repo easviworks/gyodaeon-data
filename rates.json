@@ -4,7 +4,7 @@
     {"from": "2024-01", "pension": 4.5, "healthTotal": 7.09, "ltcIncome": 0.9182, "employ": 0.9},
     {"from": "2025-01", "pension": 4.5, "healthTotal": 7.09, "ltcIncome": 0.9182, "employ": 0.9},
     {"from": "2026-01", "pension": 4.75, "healthTotal": 7.19, "ltcIncome": 0.9448, "employ": 0.9},
-    {"from": "2027-01", "pension": 5.0, "healthTotal": 7.19, "ltcIncome": 0.9994, "employ": 0.9}
+    {"from": "2027-01", "pension": 5.0, "healthTotal": 7.19, "ltcIncome": 0.9994, "employ": 1.0}
   ],
   "pensionLimits": [
     {"from": "2023-07", "lo": 370000, "hi": 5900000},
